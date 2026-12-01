@@ -1,3 +1,4 @@
+import {el,save} from "./ui.js";
 import {compare,fingerprint,labels,safePath,snapshot} from "./core.js";
 const $=id=>document.getElementById(id);
 const sides={},versions={old:0,new:0};
@@ -7,16 +8,6 @@ const pageSize=60;
 let changes=[],filter="all",selected,pick="old",demo=true,renderId=0;
 const enc=new TextEncoder();
 const bytes=n=>n<1024?n+" B":n<1048576?(n/1024).toFixed(1)+" KB":(n/1048576).toFixed(1)+" MB";
-function el(tag,text,cls){
-  const node=document.createElement(tag);
-  if(text!==undefined)node.textContent=text;
-  if(cls)node.className=cls;
-  return node;
-}
-function save(name,blob){
-  const url=URL.createObjectURL(blob),link=el("a");
-  link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
-}
 function saveJSON(name,data){save(name,new Blob([JSON.stringify(data,null,2)],{type:"application/json"}))}
 function modal(title){
   $("modalTitle").textContent=title;$("modalBody").replaceChildren();
@@ -175,7 +166,7 @@ $("package").onclick=()=>{
 };
 $("help").onclick=()=>{
   const box=modal("Devir nasıl çalışır?");
-  for(const text of ["Önceki ve yeni teslim için birer klasör seç. SHA-256 taraması cihazında çalışır. Dosyaların içeriği sunucuya gönderilmez.","Yolu sabit kalan dosyalar önce karşılaştırılır. Kalanlar içinde aynı içerik iki tarafta da tekse taşıma eşleşmesi yapılır. Birden çok aday varsa dosyalar ayrı listelenir.","Envanter, dosya yollarını, boyutları ve parmak izlerini saklar. Eski klasörü yanında taşımadan bir sonraki teslimi karşılaştırabilirsin.","İnceleme notları bu tarayıcıda tutulur. Paylaşmak için HTML raporunu indir. ZIP değişmiş dosyaları ve işlem listesini içerir; uygulama diskte değişiklik yapmaz."])box.append(el("p",text));
+  for(const text of ["Teslim hazırlığında proje klasörünü aç. İşaretlenen metinleri düzenle, paket yollarını ve dahil edilecek dosyaları seç. Teslim notuyla birlikte yeni bir ZIP indir.","Önceki ve yeni teslim için birer klasör seç. SHA-256 taraması cihazında çalışır. Dosyaların içeriği sunucuya gönderilmez.","Yolu sabit kalan dosyalar önce karşılaştırılır. Kalanlar içinde aynı içerik iki tarafta da tekse taşıma eşleşmesi yapılır. Birden çok aday varsa dosyalar ayrı listelenir.","Envanter, dosya yollarını, boyutları ve parmak izlerini saklar. Eski klasörü yanında taşımadan bir sonraki teslimi karşılaştırabilirsin.","İnceleme notları bu tarayıcıda tutulur. Paylaşmak için HTML raporunu indir. ZIP değişmiş dosyaları ve işlem listesini içerir; uygulama diskte değişiklik yapmaz."])box.append(el("p",text));
 };
 async function start(){
   const shared={"renkler.json":'{ "vurgu": "#9cab68" }',"README.md":"Kıyı Atölyesi / marka teslimi"};

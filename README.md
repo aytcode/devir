@@ -1,12 +1,24 @@
 # Devir
 
-İki proje teslimi arasındaki farkları **dosya içeriğine göre** inceleyen yerel web uygulaması. Örneğin tasarım tesliminde yeniden adlandırılan bir logoyu, güncellenen brief'i ve paketten çıkarılan eskizi ayrı ayrı gösterir.
+Proje klasörünü gözden geçirip alıcıya gönderilecek dosyaları düzenleyen, cihazda çalışan teslim masası.
 
 [Canlı çalışma alanını aç](https://aytcode.github.io/devir/)
 
-![Devir teslim karşılaştırma ekranı](preview.png)
+![Devir teslim hazırlığı](preview.png)
 
-## Kullanım
+## Teslim hazırlığı
+
+Bir proje klasörü seç. Geçici ve yedek dosyalar, yerel bağımlılıklar ve bilinen özel yapılandırma dosyaları başlangıçta paket dışında tutulur. Her dosya için bu seçimi değiştirebilirsin.
+
+**İncele** filtresi örnek metinleri, şablon sayfa başlıklarını, tamamlanmamış notları ve bazı genel tanıtım cümlelerini gösterir. HTML dosyalarında açıkça yazılmış yerel dosya bağlantıları paket yollarıyla karşılaştırılır. Dinamik rotalar ve JavaScript ile üretilen bağlantılar taranmaz. Bunlar editöryal kontrol kurallarıdır; çalıştırma veya tasarım denetimi yapılmaz.
+
+Paket yolunu değiştir veya desteklenen UTF-8 metin dosyalarının (en fazla 256 KiB) içeriğini düzenle. Dosya adını değiştirdiğinde ilgili bağlantıları gözden geçir. Aynı hedefle çakışan dosyalar düzeltilene kadar ZIP oluşturulmaz. Oturumdaki düzenlemeler indirdiğin ZIP'e uygulanır; sayfayı yenilemeden önce indir. Pakette proje dosyaları ve alıcıya yazdığın kullanım notunu içeren TESLIM.md yer alır.
+
+## Sürüm karşılaştırması
+
+Üst menüden **Teslim farkları** alanına geç.
+
+
 
 1. Önceki ve yeni teslim için klasör seç. İlk teslimde önceki kaynak olarak **Boş klasörle karşılaştır** seçeneğini kullanabilirsin.
 2. Durum filtreleri ve dosya aramasıyla kayıtları incele. Arama eski ve yeni konumları kapsar. Küçük metin dosyalarında satır farklarını gör, not ekle ve incelendi olarak işaretle.
@@ -26,3 +38,5 @@ Klasörde `python -m http.server 8000` çalıştır ve `http://localhost:8000` a
 - [hash-wasm](https://github.com/Daninet/hash-wasm) · [Lisans](hash-LICENSE.txt)
 - [jsdiff](https://github.com/kpdecker/jsdiff) · [Lisans](diff-LICENSE.txt)
 - [fflate](https://github.com/101arrowz/fflate) · [Lisans](fflate-LICENSE.txt)
+
+Başlıklarda kullanılan Work Sans repo içinde sunulur. [Yazı tipi lisansı](fonts/OFL.txt)
